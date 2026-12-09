@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { BrandMark } from '@/components/site/brand-mark'
 import { Container } from '@/components/ui/container'
 import {
   company,
@@ -18,8 +19,12 @@ export function SiteFooter() {
       <Container className="flex flex-col gap-16">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
           <div className="flex max-w-[62ch] flex-col gap-4">
-            <Link href="/" className="inline-flex self-start rounded-sm font-display text-3xl font-semibold tracking-tight">
-              {company.shortName}
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3 self-start rounded-sm font-display text-3xl font-semibold tracking-tight"
+            >
+              <BrandMark className="size-9" />
+              <span>{company.shortName}</span>
             </Link>
             <p className="font-body text-[17px] leading-relaxed text-muted-on-dark text-pretty">
               A family-run builder in Kunda Park, renovating kitchens, bathrooms and whole homes across the

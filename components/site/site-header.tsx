@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, Phone, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { BrandMark } from '@/components/site/brand-mark'
 import { Button } from '@/components/ui/button'
 import { company, mainNav, quoteHref } from '@/lib/data'
 import { cn } from '@/lib/utils'
@@ -95,9 +96,10 @@ export function SiteHeader() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="inline-flex min-h-12 items-center rounded-full font-display text-xl font-semibold tracking-tight"
+          className="inline-flex min-h-12 items-center gap-3 rounded-full font-display text-xl font-semibold tracking-tight"
         >
-          {company.shortName}
+          <BrandMark />
+          <span>{company.shortName}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">

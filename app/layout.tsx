@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   description:
     'Family-run renovation builders on the Sunshine Coast since 2012. Kitchens, bathrooms, extensions and whole homes with fixed-price quotes and a progress update every Friday.',
   robots: { index: false, follow: false },
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
 }
 
 export const viewport: Viewport = {
