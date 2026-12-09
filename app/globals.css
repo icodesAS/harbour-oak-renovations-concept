@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+:root {
+  --bg-dark: #1a1816;
+  --surface-dark: #25221f;
+  --line-dark: #3a3530;
+  --text-on-dark: #f2efea;
+  --muted-on-dark: #a39c92;
+  --bg-light: #f5f4f2;
+  --surface-light: #ffffff;
+  --line-light: #e2dfda;
+  --text-on-light: #1a1816;
+  --muted-on-light: #66605a;
+  --accent: #b58b5c;
+  --accent-hover: #c79c6c;
+  --accent-on-light: #8a6238;
+  --error: #d1584b;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg-dark: var(--bg-dark);
+  --color-surface-dark: var(--surface-dark);
+  --color-line-dark: var(--line-dark);
+  --color-text-on-dark: var(--text-on-dark);
+  --color-muted-on-dark: var(--muted-on-dark);
+  --color-bg-light: var(--bg-light);
+  --color-surface-light: var(--surface-light);
+  --color-line-light: var(--line-light);
+  --color-text-on-light: var(--text-on-light);
+  --color-muted-on-light: var(--muted-on-light);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-on-light: var(--accent-on-light);
+  --color-error: var(--error);
+
+  --radius-photo: 20px;
+  --radius-input: 12px;
+
+  --ease-soft: var(--ease-out-soft);
+}
+
+@utility font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility font-body {
+  font-family: var(--font-body), ui-serif, Georgia, serif;
+}
+
+@utility type-h1 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+@utility type-h2 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+@utility type-h3 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+@utility type-body {
+  font-family: var(--font-body), ui-serif, Georgia, serif;
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 62ch;
+  @media (width >= 48rem) {
+    font-size: 18px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body), ui-serif, Georgia, serif;
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg-dark);
+  }
+}
+
+/* Hero entrance: runs once on first paint */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-frame {
+  from {
+    clip-path: inset(100% 0 0 0 round 20px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 20px);
+  }
+}
+
+.hero-line {
+  display: block;
+  animation: hero-rise 640ms var(--ease-out-soft) both;
+}
+
+.hero-frame {
+  animation: hero-frame 820ms var(--ease-out-soft) both;
+}
+
+/* Photo reveal once on scroll */
+.photo-reveal {
+  opacity: 0;
+  clip-path: inset(6% 0 0 0);
+  transition:
+    opacity 600ms var(--ease-out-soft),
+    clip-path 600ms var(--ease-out-soft);
+}
+
+.photo-reveal[data-revealed='true'] {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 120ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 120ms !important;
+    transition-delay: 0ms !important;
+    transition-property: opacity !important;
+  }
+
+  .hero-line {
+    animation-name: hero-fade;
+  }
+
+  .hero-frame {
+    animation-name: hero-fade;
+  }
+
+  .photo-reveal {
+    clip-path: none;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Work filter and lightbox */
+@keyframes soft-fade {
+  from {
+    opacity: 0;
+  }
+}
+.work-fade {
+  animation: soft-fade 250ms var(--ease-out-soft);
+}
+.lightbox[open] {
+  animation: soft-fade 250ms var(--ease-out-soft);
+}
+.lightbox::backdrop {
+  background: var(--bg-dark);
+}
+.lightbox-photo {
+  animation: soft-fade 250ms var(--ease-out-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-fade,
+  .lightbox[open],
+  .lightbox-photo {
+    animation-duration: 120ms;
+  }
+}
